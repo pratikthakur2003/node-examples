@@ -1,0 +1,22 @@
+// user.controller
+
+// Assuming UserModel is available in the project for data access.
+// If not, replace with actual data access logic as per your project structure.
+import UserModel from './user.model'; // Adjust the import path as necessary
+
+export async function getUserDetails(req, res) {
+  try {
+    const userId = req.params.id;
+    if (!userId) {
+      return res.status(400).json({ error: 'User ID is required' });
+    }
+    // Replace with actual data access logic
+    const user = await UserModel.findById(userId);
+    if (!user) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+    return res.status(200).json({ user });
+  } catch (err) {
+    return res.status(500).json({ error: 'Internal server error' });
+  }
+}

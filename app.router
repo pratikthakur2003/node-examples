@@ -1,0 +1,10 @@
+// app.router
+
+import express from 'express';
+import { getUserDetails } from './user.controller';
+
+const router = express.Router();
+
+router.get('/user/:id', getUserDetails);
+
+export default router;
