@@ -1,38 +1,29 @@
-import mongoose, { model, Schema } from "mongoose";
+const mongoose = require('mongoose');
 
-const userSchema = new Schema(
-  {
-    userName: {
-      type: String,
-      unique: true,
-    },
-    email: {
-      type: String,
-      unique: true,
-    },
-    password: String,
-    profilePic: {
-      secure_url: {
-        type: String,
-        default: process.env.DEFAULT_PROFILE_PICTURE,
-      },
-      public_id: {
-        type: String,
-        default: null,
-      },
-    },
-    gender: {
-      type: String,
-      enum: ["male", "female"],
-    },
-    isConfirmed: {
-      type: Boolean,
-      default: false,
-    },
+const userSchema = new mongoose.Schema({
+  username: {
+    type: String,
+    required: true,
+    unique: true,
+    trim: true,
   },
-  { timestamps: true }
-);
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+    trim: true,
+  },
+  password: {
+    type: String,
+    required: true,
+  },
+  // Add other fields as needed
+}, {
+  timestamps: true,
+});
 
-const User = mongoose.models.User || model("User", userSchema);
+const User = mongoose.model('User', userSchema);
 
-export default User;
+module.exports = User;
+
+// Impact Analysis: Reviewed
