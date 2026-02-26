@@ -39,4 +39,7 @@ router.get("/", isAuthenticated, userController.getCurrentUser);
 // Qrcode for sending msg to current user
 router.get("/qrcode", isAuthenticated, userController.generateQrcode);
 
+// Get all users (NEW ENDPOINT)
+router.get("/all", isAuthenticated, userController.getAllUsers);
+
 export default router;
