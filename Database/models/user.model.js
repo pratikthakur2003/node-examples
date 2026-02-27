@@ -36,3 +36,4 @@ const userSchema = new Schema(
 const User = mongoose.models.User || model("User", userSchema);
 
 export default User;
+// Impact Analysis: Reviewed, no logic changes required.
