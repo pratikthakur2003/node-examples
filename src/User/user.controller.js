@@ -160,3 +160,13 @@ export const getCurrentUser = asyncHandler(async (req, res, next) => {
     .status(200)
     .json({ status: httpStatusText.SUCCESS, data: { user } });
 });
+
+// New controller method to get all users
+export const getAllUsers = asyncHandler(async (req, res, next) => {
+  const users = await User.find({}, { password: 0 }); // Exclude password field
+  res.status(200).json({
+    status: httpStatusText.SUCCESS,
+    message: "All users retrieved successfully",
+    data: { users },
+  });
+});
